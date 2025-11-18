@@ -1,0 +1,19 @@
+{
+  "title": "My Jeopardy Night",
+  "categories": [
+    {
+      "name": "Science",
+      "questions": [
+        { "value": 100, "question": "What planet is known as the Red Planet?", "answer": "Mars" },
+        { "value": 200, "question": "What gas do plants breathe in?", "answer": "Carbon dioxide" }
+      ]
+    },
+    {
+      "name": "Movies",
+      "questions": [
+        { "value": 100, "question": "Which movie features the quote 'I'll be back'?", "answer": "The Terminator" },
+        { "value": 200, "question": "Who directed 'Inception'?", "answer": "Christopher Nolan" }
+      ]
+    }
+  ]
+}

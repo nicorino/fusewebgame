@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jeopardy Game</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #111;
+        color: #eee;
+      }
+
+      h1, h2, h3 {
+        margin: 8px 0;
+      }
+
+      input, select, button {
+        margin: 4px;
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      #join-screen,
+      #game-screen {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      #game-screen {
+        display: none;
+      }
+
+      #topBar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 8px 0 16px 0;
+      }
+
+      #status {
+        font-size: 14px;
+      }
+
+      /* Board styling */
+      .boardTable {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 16px;
+      }
+
+      .boardTable th,
+      .boardTable td {
+        border: 1px solid #444;
+        text-align: center;
+        padding: 10px;
+        min-width: 80px;
+      }
+
+      .boardTable th {
+        background-color: #222;
+        color: #ffd700;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      .boardTable td.tile {
+        background-color: #003366;
+        color: #ffd700;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .boardTable td.tile:hover {
+        background-color: #004c99;
+      }
+
+      .boardTable td.asked {
+        background-color: #111;
+        color: #222;
+      }
+
+      #questionArea {
+        margin-bottom: 16px;
+        padding: 10px;
+        border: 1px solid #333;
+        background-color: #181818;
+      }
+
+      #questionText {
+        min-height: 40px;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      #buzzerBtn {
+        font-size: 18px;
+        font-weight: bold;
+        padding: 10px 20px;
+        margin-top: 8px;
+      }
+
+      #hostQuestionControls button {
+        margin-right: 6px;
+        margin-top: 8px;
+      }
+
+      /* Answer reveal styling */
+      #answerText {
+        margin-top: 8px;
+        font-style: italic;
+        color: #ccc;
+        font-size: 16px;
+      }
+
+      /* Score table */
+      #scoreTable {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      #scoreTable th,
+      #scoreTable td {
+        border: 1px solid #444;
+        padding: 6px 8px;
+      }
+
+      #scoreTable th {
+        background-color: #222;
+      }
+
+      /* Highlight for buzzing player */
+      .buzzed-player {
+        background-color: #004d00 !important;
+        color: #fff !important;
+        border: 2px solid #00ff00 !important;
+        animation: buzzGlow 1s infinite alternate;
+      }
+
+      @keyframes buzzGlow {
+        from { box-shadow: 0 0 5px #00ff00; }
+        to   { box-shadow: 0 0 15px #00ff00; }
+      }
+    </style>
+
+    <!-- Socket.IO client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Main client logic -->
+    <script defer src="/app.js"></script>
+  </head>
+
+  <body>
+    <!-- JOIN SCREEN -->
+    <div id="join-screen">
+      <h1>Jeopardy Game</h1>
+      <p>Enter a room code and your name. The host should join first to create the game.</p>
+
+      <div>
+        <label>
+          Room code:
+          <input id="roomCode" placeholder="e.g. 111" />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Your name:
+          <input id="name" placeholder="e.g. Alice" />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Role:
+          <select id="role">
+            <option value="player">Player</option>
+            <option value="host">Host</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Host password (if host):
+          <input id="hostPassword" placeholder="optional" />
+        </label>
+      </div>
+
+      <div>
+        <button id="joinBtn">Join Game</button>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+      <h2 id="gameTitle">Game</h2>
+
+      <div id="topBar">
+        <div id="status">Status...</div>
+        <button id="startGameBtn" style="display:none;">Start Game</button>
+      </div>
+
+      <!-- Board -->
+      <div id="board"></div>
+
+      <!-- QUESTION AREA -->
+      <div id="questionArea">
+        <h3>Question</h3>
+
+        <!-- The question -->
+        <div id="questionText"></div>
+
+        <!-- Correct answer reveal -->
+        <div id="answerText"></div>
+
+        <!-- Player buzzer -->
+        <button id="buzzerBtn" style="display:none;">BUZZ!</button>
+
+        <!-- Host controls -->
+        <div id="hostQuestionControls" style="display:none;">
+          <button id="markCorrectBtn">Mark Correct</button>
+          <button id="markIncorrectBtn">Mark Incorrect</button>
+          <button id="resetBuzzersBtn">Reset Buzzers</button>
+        </div>
+      </div>
+
+      <!-- SCOREBOARD -->
+      <h3>Scores</h3>
+      <table id="scoreTable"></table>
+    </div>
+  </body>
+</html>
